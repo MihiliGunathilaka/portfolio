@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Mihili Y. Gunathilaka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0A0A0C;
+      color: #FAFAF9;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: rgba(232,197,71,0.3); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,12,0.82);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+      color: #E8C547; text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #E8C547; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 140px 24px 60px; text-align: center;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(232,197,71,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(75,150,255,0.04) 0%, transparent 50%);
+    }
+    .page-header .label {
+      font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      color: #E8C547; margin-bottom: 16px;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700; line-height: 1.1; margin-bottom: 20px;
+    }
+    .page-header p {
+      font-size: 17px; color: rgba(255,255,255,0.45); max-width: 580px; margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── FADE-IN ── */
+    .fade-up {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── PROJECT CARDS ── */
+    .projects-section { padding: 80px 24px 120px; max-width: 1100px; margin: 0 auto; }
+
+    .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+
+    .rest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+    .project-card {
+      padding: 40px; border-radius: 20px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.4s cubic-bezier(.16,1,.3,1);
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.04);
+    }
+    .project-card.featured { min-height: 420px; }
+
+    .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .card-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px;
+    }
+    .card-year { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .card-featured-badge {
+      font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 4px;
+      background: rgba(232,197,71,0.15); color: #E8C547;
+    }
+
+    .project-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700;
+      margin-bottom: 8px; line-height: 1.25;
+    }
+    .project-card.featured h3 { font-size: 28px; }
+
+    .card-subtitle { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+
+    .card-desc {
+      font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.8;
+      margin-bottom: 12px; flex: 1;
+    }
+
+    .card-highlight {
+      font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7;
+      padding: 14px 16px; border-radius: 10px;
+      background: rgba(255,255,255,0.02); border-left: 3px solid;
+      margin-bottom: 20px;
+    }
+
+    .card-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .tech-tag {
+      font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px;
+      background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);
+    }
+
+    /* Color themes per project */
+    .theme-gold .card-tag { color: #E8C547; background: rgba(232,197,71,0.15); }
+    .theme-gold:hover { border-color: rgba(232,197,71,0.3); }
+    .theme-gold .card-highlight { border-left-color: #E8C547; }
+
+    .theme-green .card-tag { color: #6BCB77; background: rgba(107,203,119,0.15); }
+    .theme-green:hover { border-color: rgba(107,203,119,0.3); }
+    .theme-green .card-highlight { border-left-color: #6BCB77; }
+
+    .theme-blue .card-tag { color: #4D96FF; background: rgba(77,150,255,0.15); }
+    .theme-blue:hover { border-color: rgba(77,150,255,0.3); }
+    .theme-blue .card-highlight { border-left-color: #4D96FF; }
+
+    .theme-pink .card-tag { color: #FF6B9D; background: rgba(255,107,157,0.15); }
+    .theme-pink:hover { border-color: rgba(255,107,157,0.3); }
+    .theme-pink .card-highlight { border-left-color: #FF6B9D; }
+
+    .theme-purple .card-tag { color: #C490E4; background: rgba(196,144,228,0.15); }
+    .theme-purple:hover { border-color: rgba(196,144,228,0.3); }
+    .theme-purple .card-highlight { border-left-color: #C490E4; }
+
+    .theme-orange .card-tag { color: #FF922B; background: rgba(255,146,43,0.15); }
+    .theme-orange:hover { border-color: rgba(255,146,43,0.3); }
+    .theme-orange .card-highlight { border-left-color: #FF922B; }
+
+    .theme-teal .card-tag { color: #20C997; background: rgba(32,201,151,0.15); }
+    .theme-teal:hover { border-color: rgba(32,201,151,0.3); }
+    .theme-teal .card-highlight { border-left-color: #20C997; }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center; padding: 48px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer p { font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer-links { display: flex; gap: 28px; justify-content: center; margin-bottom: 16px; }
+    .footer-links a {
+      font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: #E8C547; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .rest-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">M.G</a>
+      <div class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#achievements">Highlights</a>
+        <a href="projects.html" class="active">Projects</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <p class="label">Portfolio</p>
+    <h1>Selected Projects</h1>
+    <p>A collection of research, applied AI, full-stack, and design work from 2022 to 2026.</p>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="projects-section">
+
+    <!-- FEATURED ROW -->
+    <div class="featured-grid">
+
+      <!-- AURA -->
+      <div class="project-card featured theme-gold fade-up">
+        <div class="card-top">
+          <span class="card-tag">RESEARCH</span>
+          <span class="card-featured-badge">Featured</span>
+          <span class="card-year">2025 – 2026</span>
+        </div>
+        <h3>AURA — Churn Prediction System</h3>
+        <p class="card-subtitle">Cloud Platforms · Machine Learning</p>
+        <p class="card-desc">
+          A machine learning–powered (Dual-Model) churn prediction system designed for cloud platforms. Instead of treating churn as a simple yes/no outcome, AURA categorises users into three states — Safe, Warning, and At Risk — using an XGBoost multiclass classification model, XGBoost AFT survival model  giving businesses actionable insight into urgency levels.
+        </p>
+        <p class="card-desc">
+          Research paper named <strong>"AURA: A Dual-Model Framework Integrating
+          Multi-State Risk Classification and Temporal Lead
+          Time Forecasting for Proactive Customer Churn
+          Management in Cloud Platforms"</strong> accepted for publication in <a href="https://www.globalscientificjournal.com/certificate.php?paperid=242844&token=6cae0595364e6289689d7e1469d0aa8192a04ce6857e17a4d63ef64f87775340"><strong>Global Scientific Journal.</strong></a>
+        </p>
+        <div class="card-highlight">
+          Also built a survival analysis model using XGBoost AFT to estimate the time remaining before a customer is likely to churn, adding a time dimension to the predictions. The system is wrapped in an interactive Streamlit-based UI that lets stakeholders explore predictions and insights visually.
+        </div>
+        <p class="card-desc">
+          The framework introduces trend-based feature engineering, constructing 49 behavioural features including engagement momentum, velocity, and volatility metrics from raw usage logs. A SHAP-based explainability layer provides per-prediction feature importance, enabling stakeholders to understand not just who is at risk, but why — bridging the gap between model accuracy and business interpretability.
+          </p>
+        <div class="card-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">XGBoost</span>
+          <span class="tech-tag">Survival Analysis</span>
+          <span class="tech-tag">Streamlit</span>
+          <span class="tech-tag">Machine Learning</span>
+        </div>
+      </div>
+      <!-- marketing + ecommerce website -->
+      <div class="project-card featured theme-green fade-up" style="transition-delay:0.08s">
+        <div class="card-top">
+          <span class="card-tag">Marketing</span>
+          <span class="card-tag">e-commerce</span>
+          <span class="card-featured-badge">Featured</span>
+          <span class="card-year">2026 - Present</span>
+        </div>
+        <h3>EuroLanka — Cargo Logistics Platform</h3>
+        <p class="card-subtitle">Web Application · E-Commerce · Logistics</p>
+        <p class="card-desc">
+          A full-stack cargo management platform built for a real client, connecting France and Sri Lanka through a bilingual, four-language web experience. The platform combines a public-facing marketing site with a fully protected admin operations dashboard — bridging customer self-service with backend logistics management.
+        </p>
+        <p class="card-desc">
+          The customer interface covers real-time shipment tracking, an interactive quote calculator with live pricing from the database, multilingual support across English, French, Sinhala, and Tamil, and a complete CMS-driven content layer for FAQs, news, testimonials, and office locations.
+        </p>
+        <div class="card-highlight">
+          The admin dashboard provides role-based access control across three permission levels — admin, manager, and viewer — with full CRUD shipment management, an 8-stage tracking updater that feeds the customer tracking page live, a contact message inbox with internal notes and reply workflows, and a content management system that reflects changes to the customer site instantly.
+          </div>
+          <p class="card-desc">
+          The backend is a Flask REST API connected to a MySQL relational database with 18 tables, handling quote calculations against live pricing tiers, tracking event timestamping, contact form ticket generation, and newsletter subscription management.
+          </p>
+        <div class="card-tech">
+          <span class="tech-tag">Next.js</span>
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Tailwind SCC</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">REST API</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REST GRID -->
+    <div class="rest-grid">
+
+      <!-- Plant Disease Detection -->
+      <div class="project-card featured theme-green fade-up" style="transition-delay:0.08s">
+        <div class="card-top">
+          <span class="card-tag">APPLIED AI</span>
+          <span class="card-featured-badge">Featured</span>
+          <span class="card-year">2025</span>
+        </div>
+        <h3>Plant Disease Detection</h3>
+        <p class="card-subtitle">CNN Image Classification</p>
+        <p class="card-desc">
+          A CNN-based image classification model trained to detect plant diseases from tomato leaf images. The model performs multiclass classification across three categories — Healthy, Early Blight, and Late Blight — providing farmers with an accessible, automated alternative to manual inspection.
+        </p>
+        <!-- <div class="card-highlight">
+          Preprocessed and augmented image datasets using techniques like rotation, flipping, and zoom to improve model generalisation with limited training data. Evaluated performance using accuracy metrics and classification reports to ensure reliable, production-ready results.
+        </div> -->
+        <div class="card-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">CNN</span>
+          <span class="tech-tag">Image Classification</span>
+          <span class="tech-tag">Data Augmentation</span>
+        </div>
+      </div>
+
+      <!-- Gallery Mobile App -->
+      <div class="project-card theme-pink fade-up" style="transition-delay:0.24s">
+        <div class="card-top">
+          <span class="card-tag">UI/UX</span>
+          <span class="card-year">2024</span>
+        </div>
+        <h3>Gallery Mobile App</h3>
+        <p class="card-subtitle">Personal Prototype</p>
+        <p class="card-desc">
+          A complete UI/UX prototype designed in Figma for a mobile photo gallery app. Focused on seamless photo organisation with intuitive category management, smart search functionality, and a clean minimal interface that keeps photos front and centre without visual clutter.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">Figma</span>
+          <span class="tech-tag">UI/UX Design</span>
+          <span class="tech-tag">Prototyping</span>
+        </div>
+      </div>
+
+      <!-- Theatre Seat Booking -->
+      <div class="project-card theme-purple fade-up" style="transition-delay:0.32s">
+        <div class="card-top">
+          <span class="card-tag">JAVA</span>
+          <span class="card-year">2023</span>
+        </div>
+        <h3>Theatre Seat Booking System</h3>
+        <p class="card-subtitle">Personal Project</p>
+        <p class="card-desc">
+          A Java-based application that streamlines theatre seat reservations. Users can browse available seats in a visual layout, select preferred seating, and complete bookings with built-in validation that prevents double-booking conflicts and ensures data integrity.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">OOP</span>
+        </div>
+      </div>
+      <!-- Tuatisam Website -->
+      <div class="project-card theme-teal fade-up" style="transition-delay:0.48s">
+        <div class="card-top">
+          <span class="card-tag">WEB</span>
+          <span class="card-year">2023</span>
+        </div>
+        <h3>Tuatisam Website</h3>
+        <p class="card-subtitle">Group Project</p>
+        <p class="card-desc">
+          A responsive website developed collaboratively to establish the client's digital presence. Involved designing the visual layout, implementing interactive JavaScript features, and ensuring seamless cross-device compatibility from concept through to deployment.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+          <span class="tech-tag">JavaScript</span>
+        </div>
+      </div>
+
+      <!-- Student Progress Tracker -->
+      <div class="project-card theme-blue fade-up" style="transition-delay:0.16s">
+        <div class="card-top">
+          <span class="card-tag">FULL-STACK</span>
+          <span class="card-year">2022</span>
+        </div>
+        <h3>Student Progress Tracker</h3>
+        <p class="card-subtitle">Group Project</p>
+        <p class="card-desc">
+          A full-stack web application that integrates with GitHub and Google Docs to automatically track and display students' progress in a unified dashboard. Pulls real-time contribution data from repositories and document activity, replacing manual progress tracking for educators and students.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Git API</span>
+          <span class="tech-tag">Google Docs API</span>
+        </div>
+      </div>
+      <!-- Exam Results Predictor -->
+      <div class="project-card theme-orange fade-up" style="transition-delay:0.4s">
+        <div class="card-top">
+          <span class="card-tag">PYTHON</span>
+          <span class="card-year">2022</span>
+        </div>
+        <h3>Exam Results Predictor</h3>
+        <p class="card-subtitle">Personal Project</p>
+        <p class="card-desc">
+          A Python-based predictor that analyses student performance metrics and historical patterns to forecast exam outcomes. Helps students identify weak areas and adjust their study approach before it's too late, turning raw data into actionable study insights.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Data Analysis</span>
+        </div>
+      </div>
+
+      <!-- UI UX designs -->
+      <div class="project-card theme-teal fade-up" style="transition-delay:0.48s">
+        <div class="card-top">
+          <span class="card-tag">UI|UX DESGIN</span>
+          <span class="card-year">2023 - 2025</span>
+        </div>
+        <h3>Figma Design Collection</h3>
+        <p class="card-subtitle">Individula and Group Project</p>
+        <p class="card-desc">
+          A curated collection of UI/UX design projects created using Figma, including mobile and web applications across fintech, education, tourism, and social platforms. Projects include a cryptocurrency wallet interface developed for a university hackathon, a student guidance platform, a Sri Lankan tourism website, a dating app marketing site, and a redesign of an online banking application. Focused on user-centered design, modern UI trends, and creating intuitive, visually engaging digital experiences from concept to prototype.
+          </p>
+        <div class="card-tech">
+          <span class="tech-tag">Figma</span>
+          <span class="tech-tag">Wireframing</span>
+          <span class="tech-tag">Prototyping</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="index.html">← Back to Home</a>
+      <a href="https://github.com/mihiliGunathilaka" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/mihiligunathilaka" target="_blank">LinkedIn</a>
+      <a href="mailto:mihili.gunathilaka2002@gmail.com">Email</a>
+    </div>
+    <p>© 2026 Mihili Y. Gunathilaka</p>
+  </footer>
+
+  <!-- SCROLL ANIMATION JS -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
