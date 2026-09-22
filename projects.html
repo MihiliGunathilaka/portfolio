@@ -214,7 +214,7 @@
         <h3>AURA — Churn Prediction System</h3>
         <p class="card-subtitle">Cloud Platforms · Machine Learning</p>
         <p class="card-desc">
-          A machine learning–powered (Dual-Model) churn prediction system designed for cloud platforms. Instead of treating churn as a simple yes/no outcome, AURA categorises users into three states — Safe, Warning, and At Risk — using an XGBoost multiclass classification model, XGBoost AFT survival model  giving businesses actionable insight into urgency levels.
+          A machine learning–powered (Dual-Model) churn prediction system designed for cloud platforms. Instead of treating churn as a simple yes/no outcome, AURA categorises users into three states - Safe, Warning, and At Risk - using an XGBoost multiclass classification model, XGBoost AFT survival model  giving businesses actionable insight into urgency levels.
         </p>
         <p class="card-desc">
           Research paper named <strong>"AURA: A Dual-Model Framework Integrating
@@ -226,7 +226,13 @@
           Also built a survival analysis model using XGBoost AFT to estimate the time remaining before a customer is likely to churn, adding a time dimension to the predictions. The system is wrapped in an interactive Streamlit-based UI that lets stakeholders explore predictions and insights visually.
         </div>
         <p class="card-desc">
-          The framework introduces trend-based feature engineering, constructing 49 behavioural features including engagement momentum, velocity, and volatility metrics from raw usage logs. A SHAP-based explainability layer provides per-prediction feature importance, enabling stakeholders to understand not just who is at risk, but why — bridging the gap between model accuracy and business interpretability.
+          The framework introduces trend-based feature engineering, constructing 49 behavioural features including engagement momentum, velocity, and volatility metrics from raw usage logs. A SHAP-based explainability layer provides per-prediction feature importance, enabling stakeholders to understand not just who is at risk, but why - bridging the gap between model accuracy and business interpretability.
+          </p>
+          <p class="card-desc">
+          Github repository link  -  AURA-PoC <a href="https://github.com/MihiliGunathilaka/AURA-PoC.git"><strong>AURA PoC</strong></a> | AURA-API <a href="https://github.com/MihiliGunathilaka/AURA-API.git"><strong>AURA API</strong></a>
+          </p>
+          <p class="card-desc">
+           
           </p>
         <div class="card-tech">
           <span class="tech-tag">Python</span>
@@ -247,16 +253,19 @@
         <h3>EuroLanka — Cargo Logistics Platform</h3>
         <p class="card-subtitle">Web Application · E-Commerce · Logistics</p>
         <p class="card-desc">
-          A full-stack cargo management platform built for a real client, connecting France and Sri Lanka through a bilingual, four-language web experience. The platform combines a public-facing marketing site with a fully protected admin operations dashboard — bridging customer self-service with backend logistics management.
+          A full-stack cargo management platform built for a real client, connecting France and Sri Lanka through a bilingual, four-language web experience. The platform combines a public-facing marketing site with a fully protected admin operations dashboard - bridging customer self-service with backend logistics management.
         </p>
         <p class="card-desc">
           The customer interface covers real-time shipment tracking, an interactive quote calculator with live pricing from the database, multilingual support across English, French, Sinhala, and Tamil, and a complete CMS-driven content layer for FAQs, news, testimonials, and office locations.
         </p>
         <div class="card-highlight">
-          The admin dashboard provides role-based access control across three permission levels — admin, manager, and viewer — with full CRUD shipment management, an 8-stage tracking updater that feeds the customer tracking page live, a contact message inbox with internal notes and reply workflows, and a content management system that reflects changes to the customer site instantly.
+          The admin dashboard provides role-based access control across three permission levels - admin, manager, and viewer - with full CRUD shipment management, an 8-stage tracking updater that feeds the customer tracking page live, a contact message inbox with internal notes and reply workflows, and a content management system that reflects changes to the customer site instantly.
           </div>
           <p class="card-desc">
           The backend is a Flask REST API connected to a MySQL relational database with 18 tables, handling quote calculations against live pricing tiers, tracking event timestamping, contact form ticket generation, and newsletter subscription management.
+          </p>
+          <p class="card-desc">
+          Github repository link  -  <a href="https://github.com/MihiliGunathilaka/cargobridge.git"><strong>Cargobridge</strong></a>
           </p>
         <div class="card-tech">
           <span class="tech-tag">Next.js</span>
@@ -275,6 +284,32 @@
     <!-- REST GRID -->
     <div class="rest-grid">
 
+      <!-- Smart File Organizer -->
+      <div class="project-card featured theme-blue fade-up" style="transition-delay:0.08s">
+        <div class="card-top">
+          <span class="card-tag">AUTOMATION</span>
+          <span class="card-featured-badge">Featured</span>
+          <span class="card-year">2026</span>
+        </div>
+        <h3>Smart File Organizer</h3>
+        <p class="card-subtitle">Python File & Folder Automation</p>
+        <p class="card-desc">
+          A Python automation tool that automatically sorts files into categorized folders - Images, Documents, Videos, Audio, Archives, Code, and Installers - based on file extension. Supports both one-time cleanup of existing folders and continuous real-time monitoring, giving users a zero-effort way to keep directories like Downloads organized.
+        </p>
+        <!-- <div class="card-highlight">
+          Built a dry-run preview mode and a full undo system backed by a JSON operation log, allowing users to safely validate changes before applying them and reverse any run. Used the watchdog library to detect new files in real time and verify file-write completion before processing to avoid handling partially downloaded files.
+        </div> -->
+        <p class="card-desc">
+          Github repository link  -  <a href="https://github.com/MihiliGunathilaka/automated-file-organizer.git"><strong>Smart file organizer</strong></a>
+          </p>
+        <div class="card-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">File Automation</span>
+          <span class="tech-tag">Watchdog</span>
+          <span class="tech-tag">CLI Tool</span>
+        </div>
+      </div>
+
       <!-- Plant Disease Detection -->
       <div class="project-card featured theme-green fade-up" style="transition-delay:0.08s">
         <div class="card-top">
@@ -285,16 +320,46 @@
         <h3>Plant Disease Detection</h3>
         <p class="card-subtitle">CNN Image Classification</p>
         <p class="card-desc">
-          A CNN-based image classification model trained to detect plant diseases from tomato leaf images. The model performs multiclass classification across three categories — Healthy, Early Blight, and Late Blight — providing farmers with an accessible, automated alternative to manual inspection.
+          A CNN-based image classification model trained to detect plant diseases from tomato leaf images. The model performs multiclass classification across three categories - Healthy, Early Blight, and Late Blight - providing farmers with an accessible, automated alternative to manual inspection.
         </p>
         <!-- <div class="card-highlight">
           Preprocessed and augmented image datasets using techniques like rotation, flipping, and zoom to improve model generalisation with limited training data. Evaluated performance using accuracy metrics and classification reports to ensure reliable, production-ready results.
         </div> -->
+        <p class="card-desc">
+          Github repository link  -  <a href="https://github.com/MihiliGunathilaka/Plant-Disease-Detection.git"><strong>Plant disease detection</strong></a>
+          </p>
         <div class="card-tech">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">CNN</span>
           <span class="tech-tag">Image Classification</span>
           <span class="tech-tag">Data Augmentation</span>
+        </div>
+      </div>
+
+      <!-- AI Image Classifier & Enhancer -->
+      <div class="project-card featured theme-green fade-up" style="transition-delay:0.08s">
+        <div class="card-top">
+          <span class="card-tag">APPLIED AI</span>
+          <span class="card-featured-badge">Featured</span>
+          <span class="card-year">2026</span>
+        </div>
+        <h3>AI Image Classifier & Enhancer</h3>
+        <p class="card-subtitle">Image Classification &amp; Super-Resolution</p>
+        <p class="card-desc">
+          A full-stack AI tool that takes a blurry or low-quality image, identifies what it depicts using a pretrained ResNet50 classifier, and restores it into a sharp, high-resolution version using Real-ESRGAN. Built with a FastAPI backend and a lightweight, dependency-free frontend for a fast end-to-end demo experience.
+        </p>
+        <!-- <div class="card-highlight">
+          Integrated a local PyTorch classification model with a cloud-hosted super-resolution model via the Replicate API, combining on-device inference with GPU-accelerated cloud processing in a single pipeline.
+        </div> -->
+        <p class="card-desc">
+          Github repository link  -  <a href="https://github.com/MihiliGunathilaka/image-classify-enhance.git"><strong>AI Image Classifier & Enhancer</strong></a>
+          </p>
+        <div class="card-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">PyTorch</span>
+          <span class="tech-tag">Image Classification</span>
+          <span class="tech-tag">Super-Resolution</span>
         </div>
       </div>
 
